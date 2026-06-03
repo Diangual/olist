@@ -1,0 +1,36 @@
+# ---- Données (gérées par DVC, pas par Git) ----
+archive/
+data/
+*.csv
+!product_category_name_translation.csv
+
+# ---- MLflow ----
+mlruns/
+mlartifacts/
+mlflow.db
+
+# ---- Modèles sérialisés (gros binaires) ----
+models/*.pkl
+models/*.joblib
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- Environnements virtuels ----
+venv/
+.venv/
+env/
+
+# ---- IDE / OS / outils locaux ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- DVC (le cache local, on garde les .dvc et dvc.lock) ----
+/.dvc/cache
+/.dvc/tmp

@@ -1,0 +1,11 @@
+# Outils de développement / CI (lint, tests, notebooks).
+-r requirements.txt
+
+black==24.10.0
+flake8==7.1.1
+pytest==8.3.4
+
+# Exécution des notebooks
+jupyter==1.1.1
+nbconvert==7.16.4
+ipykernel==6.30.1

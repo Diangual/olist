@@ -1,0 +1,21 @@
+# Dépendances runtime du projet Olist Segmentation MLOps
+# Versions alignées sur l'environnement de développement (Python 3.11+).
+
+# --- Data / ML ---
+pandas==2.3.3
+numpy==2.3.3
+scikit-learn==1.7.2
+scipy==1.16.2
+joblib==1.5.2
+
+# --- Visualisation (notebooks) ---
+matplotlib==3.10.6
+seaborn==0.13.2
+
+# --- MLOps ---
+mlflow==3.13.0
+
+# --- API (servie par le Membre B, l'image Docker en dépend) ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4

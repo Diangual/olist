@@ -1,0 +1,37 @@
+# Stack locale : API de segmentation + serveur MLflow (bonus).
+#   docker compose up --build
+# (la clé `version:` est obsolète sur Docker Compose v2+ et volontairement omise)
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: olist-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+    volumes:
+      # Le modèle sérialisé est monté au runtime (pas embarqué dans l'image)
+      - ./models:/app/models:ro
+    depends_on:
+      - mlflow
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.13.0
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    restart: unless-stopped
+
+volumes:
+  mlflow_data:

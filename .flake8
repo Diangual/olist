@@ -1,0 +1,13 @@
+[flake8]
+max-line-length = 88
+# Compatibilité avec black (gestion des espaces/sauts de ligne)
+extend-ignore = E203, W503
+exclude =
+    .git,
+    __pycache__,
+    archive,
+    data,
+    mlruns,
+    .venv,
+    venv,
+    notebooks

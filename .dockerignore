@@ -1,0 +1,37 @@
+# Garder l'image légère et le contexte de build minimal.
+
+# Données (lourdes, gérées par DVC)
+archive/
+data/
+
+# Artefacts ML / expériences
+mlruns/
+mlartifacts/
+mlflow.db
+models/
+
+# Notebooks & docs (pas nécessaires au runtime de l'API)
+notebooks/
+*.docx
+*.ipynb
+
+# Git / CI
+.git/
+.github/
+.dvc/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environnements & IDE
+venv/
+.venv/
+.vscode/
+.idea/
+
+# Tests & config dev (pas dans l'image runtime)
+tests/
+requirements-dev.txt
